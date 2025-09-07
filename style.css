@@ -1,0 +1,167 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px; /* Added padding for mobile responsiveness */
+}
+
+/* Main Container */
+.container {
+    background: #fff;
+    width: 100%;
+    max-width: 700px; /* Changed to max-width for responsiveness */
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Header Section */
+.clr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 10px; /* Added gap for better spacing */
+}
+
+.clr h1 {
+    font-size: 22px;
+    color: #333;
+    flex: 1; /* Allow title to take available space */
+}
+
+.clr button {
+    background: #ff5c5c;
+    color: #fff;
+    border: none;
+    padding: 8px 16px; /* Slightly increased padding */
+    font-size: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease; /* Enhanced transition */
+    white-space: nowrap; /* Prevent button text wrapping */
+}
+
+.clr button:hover {
+    background: #e94a4a;
+    transform: translateY(-1px); /* Added subtle hover effect */
+}
+
+.clr button:active {
+    transform: translateY(0); /* Button press effect */
+}
+
+/* Textarea Styling */
+.text {
+    margin-bottom: 10px; /* Added margin for spacing */
+}
+
+.text textarea {
+    width: 100%;
+    height: 250px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    resize: vertical;
+    font-size: 20px;
+    font-family: inherit; 
+    outline: none;
+    scrollbar-width:thin;
+    scrollbar-color: blue transparent;
+    transition: border-color 0.3s ease;
+    line-height: 1.4; 
+}
+.text textarea:focus {
+    border-color: #007BFF;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1); /* Added focus shadow */
+}
+
+.text textarea::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+/* Bottom Info Section */
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Added for better alignment */
+    margin-top: 10px;
+    font-size: 14px;
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+    gap: 10px; /* Added gap between items */
+}
+
+.bottom p {
+    color: #555;
+    margin: 0; /* Ensure no margin on paragraphs */
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .container {
+        margin: 10px;
+        padding: 15px;
+    }
+    
+    .clr h1 {
+        font-size: 20px;
+    }
+    
+    .text textarea {
+        height: 120px;
+        font-size: 16px; /* Prevent zoom on iOS */
+    }
+    
+    .bottom {
+        font-size: 12px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Accessibility improvements */
+.clr button:focus,
+.text textarea:focus {
+    outline: 2px solid #007BFF;
+    outline-offset: 2px;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #1a1a1a;
+    }
+    
+    .container {
+        background: #2d2d2d;
+        color: #fff;
+    }
+    
+    .clr h1 {
+        color: #fff;
+    }
+    
+    .text textarea {
+        background: #3d3d3d;
+        color: #fff;
+        border-color: #555;
+    }
+    
+    .text textarea:focus {
+        border-color: #007BFF;
+    }
+    
+    .bottom p {
+        color: #ccc;
+    }
+}
